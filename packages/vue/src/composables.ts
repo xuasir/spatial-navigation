@@ -11,6 +11,7 @@ export interface UseFocusableOptions {
   scopeId?: string
   disabled?: boolean
   group?: string
+  tabLevel?: NodeDef['tabLevel']
   index?: NodeDef['index']
   neighbors?: NodeDef['neighbors']
   onConfirm?: NodeDef['onConfirm']
@@ -56,6 +57,7 @@ export function useFocusable(options: MaybeRefOrGetter<UseFocusableOptions>): Us
     scopeId: '',
     disabled: false,
     group: undefined,
+    tabLevel: undefined,
     index: undefined,
     neighbors: undefined,
     onConfirm: undefined,
@@ -84,6 +86,7 @@ export function useFocusable(options: MaybeRefOrGetter<UseFocusableOptions>): Us
       runtimeNode.scopeId = resolvedScopeId.value
       runtimeNode.disabled = value.disabled
       runtimeNode.group = value.group
+      runtimeNode.tabLevel = value.tabLevel
       runtimeNode.index = value.index
       runtimeNode.neighbors = value.neighbors
       runtimeNode.onConfirm = value.onConfirm

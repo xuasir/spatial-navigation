@@ -59,10 +59,10 @@ describe('createGamepadInputSource', () => {
         createButton(false),
         createButton(false),
         createButton(false),
+        createButton(true),
         createButton(false),
         createButton(false),
-        createButton(false),
-        createButton(false),
+        createButton(true),
         createButton(false),
         createButton(true),
         createButton(false),
@@ -102,6 +102,8 @@ describe('createGamepadInputSource', () => {
     expect(dispatch).toHaveBeenCalledWith({ type: 'NAV', dir: 'right' })
     expect(dispatch).toHaveBeenCalledWith({ type: 'CONFIRM' })
     expect(dispatch).toHaveBeenCalledWith({ type: 'MENU' })
+    expect(dispatch).toHaveBeenCalledWith({ type: 'TAB_NAV', level: 'primary', dir: 'prev' })
+    expect(dispatch).toHaveBeenCalledWith({ type: 'TAB_NAV', level: 'secondary', dir: 'next' })
     expect(setInputMode).toHaveBeenCalledWith('gamepad')
 
     stop()

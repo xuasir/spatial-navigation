@@ -94,6 +94,31 @@ importers:
         specifier: catalog:dev
         version: 4.0.18(jsdom@27.4.0)(yaml@2.8.2)
 
+  apps/tab-web:
+    dependencies:
+      '@spatial-navigation/react':
+        specifier: workspace:*
+        version: link:../../packages/react
+      react:
+        specifier: catalog:frontend
+        version: 19.2.4
+      react-dom:
+        specifier: catalog:frontend
+        version: 19.2.4(react@19.2.4)
+    devDependencies:
+      '@types/react':
+        specifier: catalog:frontend
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: catalog:frontend
+        version: 19.2.3(@types/react@19.2.14)
+      '@vitejs/plugin-react':
+        specifier: catalog:frontend
+        version: 5.1.4(vite@7.3.1(yaml@2.8.2))
+      vite:
+        specifier: catalog:frontend
+        version: 7.3.1(yaml@2.8.2)
+
   apps/vue:
     dependencies:
       '@spatial-navigation/vue':

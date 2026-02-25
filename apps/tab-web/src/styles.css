@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+  --bg-1: #111a2f;
+  --bg-2: #23203f;
+  --bg-3: #2f4e5f;
+  --panel: rgba(8, 12, 23, 0.55);
+  --line: rgba(255, 255, 255, 0.17);
+  --text-main: #f4f5ff;
+  --text-subtle: #b9c5dd;
+  --primary: #f8b653;
+  --secondary: #71f2c5;
+  --focus: #ffd98f;
+  --focus-shadow: rgba(255, 207, 132, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--text-main);
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(113, 242, 197, 0.24), transparent 38%),
+    radial-gradient(circle at 75% 10%, rgba(248, 182, 83, 0.24), transparent 30%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+}
+
+.tab-demo-shell {
+  min-height: 100vh;
+  padding: 34px 20px;
+}
+
+.layout {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+.hero {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 31px;
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  margin: 10px 0 0;
+  color: var(--text-subtle);
+}
+
+.tab-section,
+.grid-section,
+.debug-panel {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--panel);
+}
+
+.tab-section h3,
+.grid-section h3,
+.debug-panel h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.tab-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tab-item {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  min-height: 52px;
+  font-size: 16px;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tab-item.primary {
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.tab-item.secondary {
+  border-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.game-card {
+  border: 0;
+  border-radius: 14px;
+  min-height: 118px;
+  text-align: left;
+  padding: 14px;
+  color: #f7f9ff;
+  background:
+    linear-gradient(160deg, rgba(33, 49, 73, 0.9), rgba(27, 27, 54, 0.86)),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+}
+
+.game-card strong {
+  display: block;
+  font-size: 16px;
+}
+
+.game-card span {
+  color: var(--text-subtle);
+  font-size: 13px;
+}
+
+.focusable {
+  cursor: pointer;
+  transform: translateZ(0);
+  transition: transform 160ms ease, box-shadow 160ms ease, outline-color 160ms ease;
+  outline: 2px solid transparent;
+}
+
+.focusable[data-focused='true'] {
+  transform: translateY(-1px) scale(1.02);
+  outline-color: var(--focus);
+  box-shadow: 0 0 0 2px rgba(15, 19, 33, 0.82), 0 14px 28px -16px var(--focus-shadow);
+  z-index: 4;
+}
+
+.debug-panel p {
+  margin: 8px 0 0;
+  color: var(--text-subtle);
+}
+
+.status-row {
+  margin-top: 12px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.trigger-row {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.trigger-row button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 900px) {
+  .tab-row,
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -19,4 +19,6 @@ export type {
   RuntimeEngine,
   RuntimeState,
   ScopeDef,
+  TabDirection,
+  TabLevel,
 } from './types'

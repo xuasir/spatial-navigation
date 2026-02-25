@@ -14,6 +14,28 @@ import { resolveNextByIndex } from './navigation'
 const DEFAULT_ROOT_SCOPE_ID = 'root'
 const DEFAULT_HISTORY_LIMIT = 200
 
+function compareNodeOrder(a: NodeDef, b: NodeDef): number {
+  const aOrder = a.index?.order ?? Number.MAX_SAFE_INTEGER
+  const bOrder = b.index?.order ?? Number.MAX_SAFE_INTEGER
+  if (aOrder !== bOrder) {
+    return aOrder - bOrder
+  }
+
+  const aRow = a.index?.row ?? Number.MAX_SAFE_INTEGER
+  const bRow = b.index?.row ?? Number.MAX_SAFE_INTEGER
+  if (aRow !== bRow) {
+    return aRow - bRow
+  }
+
+  const aCol = a.index?.col ?? Number.MAX_SAFE_INTEGER
+  const bCol = b.index?.col ?? Number.MAX_SAFE_INTEGER
+  if (aCol !== bCol) {
+    return aCol - bCol
+  }
+
+  return a.id.localeCompare(b.id)
+}
+
 export function createRuntime(config: RuntimeConfig = {}): RuntimeEngine {
   const rootScopeId = config.rootScopeId ?? DEFAULT_ROOT_SCOPE_ID
   const historyLimit = config.historyLimit ?? DEFAULT_HISTORY_LIMIT
@@ -78,27 +100,7 @@ export function createRuntime(config: RuntimeConfig = {}): RuntimeEngine {
     const candidates = getNodesInScope(scopeId)
 
     return candidates
-      .sort((a, b) => {
-        const aOrder = a.index?.order ?? Number.MAX_SAFE_INTEGER
-        const bOrder = b.index?.order ?? Number.MAX_SAFE_INTEGER
-        if (aOrder !== bOrder) {
-          return aOrder - bOrder
-        }
-
-        const aRow = a.index?.row ?? Number.MAX_SAFE_INTEGER
-        const bRow = b.index?.row ?? Number.MAX_SAFE_INTEGER
-        if (aRow !== bRow) {
-          return aRow - bRow
-        }
-
-        const aCol = a.index?.col ?? Number.MAX_SAFE_INTEGER
-        const bCol = b.index?.col ?? Number.MAX_SAFE_INTEGER
-        if (aCol !== bCol) {
-          return aCol - bCol
-        }
-
-        return a.id.localeCompare(b.id)
-      })[0]
+      .sort(compareNodeOrder)[0]
   }
 
   function pushHistory(scopeId: string, focusId: string): void {
@@ -221,8 +223,34 @@ export function createRuntime(config: RuntimeConfig = {}): RuntimeEngine {
     return undefined
   }
 
+  function resolveTabTarget(level: NodeDef['tabLevel'], dir: 'prev' | 'next', currentNode: NodeDef | undefined): string | undefined {
+    const tabNodes = getNodesInScope(state.activeScopeId)
+      .filter(node => node.tabLevel === level)
+      .sort(compareNodeOrder)
+
+    if (tabNodes.length === 0) {
+      return undefined
+    }
+
+    const currentIndex = currentNode ? tabNodes.findIndex(node => node.id === currentNode.id) : -1
+    if (currentIndex === -1) {
+      return dir === 'next' ? tabNodes[0]?.id : tabNodes.at(-1)?.id
+    }
+
+    const step = dir === 'next' ? 1 : -1
+    const nextIndex = (currentIndex + step + tabNodes.length) % tabNodes.length
+    return tabNodes[nextIndex]?.id
+  }
+
   function dispatch(action: Action): void {
-    emitDebug({ type: 'action', detail: action.type === 'NAV' ? `NAV:${action.dir}` : action.type })
+    emitDebug({
+      type: 'action',
+      detail: action.type === 'NAV'
+        ? `NAV:${action.dir}`
+        : action.type === 'TAB_NAV'
+          ? `TAB_NAV:${action.level}:${action.dir}`
+          : action.type,
+    })
 
     if (action.type === 'CONFIRM') {
       const focusedNode = state.focusedNodeId ? nodes.get(state.focusedNodeId) : undefined
@@ -267,6 +295,24 @@ export function createRuntime(config: RuntimeConfig = {}): RuntimeEngine {
       if (focusedNode?.onMenu) {
         safeInvoke(() => focusedNode.onMenu?.(), `menu:${focusedNode.id}`)
       }
+      return
+    }
+
+    if (action.type === 'TAB_NAV') {
+      const focusedNode = state.focusedNodeId ? nodes.get(state.focusedNodeId) : undefined
+      const targetId = resolveTabTarget(
+        action.level,
+        action.dir,
+        focusedNode && isNodeFocusable(focusedNode) ? focusedNode : undefined,
+      )
+
+      if (targetId) {
+        setFocusedNode(targetId, 'tab-nav')
+      }
+      else if (!focusedNode || !isNodeFocusable(focusedNode)) {
+        setFocusedNode(resolveScopeFocus(state.activeScopeId), 'focus-recover')
+      }
+
       return
     }
 

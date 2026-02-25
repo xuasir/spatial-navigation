@@ -5,6 +5,7 @@ This repository is set up as an Asir-style `pnpm + turborepo + TypeScript` monor
 ## Structure
 
 - `apps/web`: React integration playground
+- `apps/tab-web`: React tab-level navigation demo (LB/RB + LT/RT)
 - `packages/runtime`: framework-agnostic focus/runtime engine
 - `packages/dom`: DOM bridge and effects
 - `packages/react`: React adapter layer

@@ -135,4 +135,47 @@ describe('runtime', () => {
     expect(state.activeScopeId).toBe('dashboard')
     expect(state.focusedNodeId).toBe('card')
   })
+
+  it('switches primary tabs via TAB_NAV and wraps around', () => {
+    const runtime = createRuntime()
+    runtime.registerScope({ id: 'screen' })
+    runtime.setActiveScope('screen')
+
+    runtime.registerNode({ id: 'tab-home', scopeId: 'screen', tabLevel: 'primary', index: { order: 0 } })
+    runtime.registerNode({ id: 'tab-store', scopeId: 'screen', tabLevel: 'primary', index: { order: 1 } })
+    runtime.registerNode({ id: 'card-1', scopeId: 'screen', index: { order: 10 } })
+
+    expect(runtime.getState().focusedNodeId).toBe('tab-home')
+
+    runtime.dispatch({ type: 'TAB_NAV', level: 'primary', dir: 'next' })
+    expect(runtime.getState().focusedNodeId).toBe('tab-store')
+
+    runtime.dispatch({ type: 'TAB_NAV', level: 'primary', dir: 'next' })
+    expect(runtime.getState().focusedNodeId).toBe('tab-home')
+  })
+
+  it('switches secondary tabs even when focus is outside the tab row', () => {
+    const runtime = createRuntime()
+    runtime.registerScope({ id: 'screen' })
+    runtime.setActiveScope('screen')
+
+    runtime.registerNode({ id: 'tab-home', scopeId: 'screen', tabLevel: 'primary', index: { order: 0 } })
+    runtime.registerNode({ id: 'filter-all', scopeId: 'screen', tabLevel: 'secondary', index: { order: 10 } })
+    runtime.registerNode({ id: 'filter-owned', scopeId: 'screen', tabLevel: 'secondary', index: { order: 11 } })
+    runtime.registerNode({ id: 'game-card', scopeId: 'screen', index: { order: 20 } })
+
+    runtime.dispatch({ type: 'NAV', dir: 'right' })
+    runtime.dispatch({ type: 'NAV', dir: 'right' })
+    runtime.dispatch({ type: 'NAV', dir: 'right' })
+    expect(runtime.getState().focusedNodeId).toBe('game-card')
+
+    runtime.dispatch({ type: 'TAB_NAV', level: 'secondary', dir: 'next' })
+    expect(runtime.getState().focusedNodeId).toBe('filter-all')
+
+    runtime.dispatch({ type: 'TAB_NAV', level: 'secondary', dir: 'next' })
+    expect(runtime.getState().focusedNodeId).toBe('filter-owned')
+
+    runtime.dispatch({ type: 'TAB_NAV', level: 'secondary', dir: 'prev' })
+    expect(runtime.getState().focusedNodeId).toBe('filter-all')
+  })
 })

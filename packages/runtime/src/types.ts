@@ -1,4 +1,6 @@
 export type Direction = 'up' | 'down' | 'left' | 'right'
+export type TabLevel = 'primary' | 'secondary'
+export type TabDirection = 'prev' | 'next'
 
 export type InputMode = 'gamepad' | 'pointer' | 'keyboard'
 
@@ -22,6 +24,7 @@ export type Action
     | { type: 'CONFIRM' }
     | { type: 'BACK' }
     | { type: 'MENU' }
+    | { type: 'TAB_NAV', level: TabLevel, dir: TabDirection }
 
 export interface NodeDef {
   id: string
@@ -29,6 +32,7 @@ export interface NodeDef {
   group?: string
   disabled?: boolean
   kind?: 'button' | 'card' | 'input' | string
+  tabLevel?: TabLevel
   index?: NodeIndex
   neighbors?: Partial<Record<Direction, string>>
   measure?: () => Rect

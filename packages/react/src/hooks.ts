@@ -9,6 +9,7 @@ export interface UseFocusableOptions {
   scopeId?: string
   disabled?: boolean
   group?: string
+  tabLevel?: NodeDef['tabLevel']
   index?: NodeDef['index']
   neighbors?: NodeDef['neighbors']
   onConfirm?: NodeDef['onConfirm']
@@ -55,6 +56,7 @@ export function useFocusable(options: UseFocusableOptions): UseFocusableResult {
       scopeId,
       disabled: options.disabled,
       group: options.group,
+      tabLevel: options.tabLevel,
       index: options.index,
       neighbors: options.neighbors,
       onConfirm: options.onConfirm,
@@ -72,6 +74,7 @@ export function useFocusable(options: UseFocusableOptions): UseFocusableResult {
     scopeId,
     options.disabled,
     options.group,
+    options.tabLevel,
     options.index,
     options.neighbors,
     options.onConfirm,
