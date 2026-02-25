@@ -177,9 +177,6 @@ importers:
       '@spatial-navigation/runtime':
         specifier: workspace:*
         version: link:../runtime
-      react:
-        specifier: catalog:frontend
-        version: 19.2.4
     devDependencies:
       '@testing-library/react':
         specifier: catalog:frontend
@@ -193,6 +190,9 @@ importers:
       jsdom:
         specifier: catalog:frontend
         version: 27.4.0
+      react:
+        specifier: catalog:frontend
+        version: 19.2.4
       react-dom:
         specifier: catalog:frontend
         version: 19.2.4(react@19.2.4)
@@ -213,6 +213,7 @@ importers:
       '@spatial-navigation/runtime':
         specifier: workspace:*
         version: link:../runtime
+    devDependencies:
       vue:
         specifier: catalog:frontend
         version: 3.5.29(typescript@5.9.3)
