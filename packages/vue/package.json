@@ -1,0 +1,33 @@
+{
+  "name": "@spatial-navigation/vue",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./src/index.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsc -p tsconfig.json -w --preserveWatchOutput",
+    "build": "tsdown",
+    "prepack": "pnpm build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --cache --max-warnings=0",
+    "test": "vitest run --passWithNoTests"
+  },
+  "peerDependencies": {
+    "vue": ">=3"
+  },
+  "dependencies": {
+    "@spatial-navigation/dom": "workspace:*",
+    "@spatial-navigation/runtime": "workspace:*",
+    "vue": "catalog:frontend"
+  }
+}

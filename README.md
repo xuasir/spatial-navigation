@@ -4,8 +4,12 @@ This repository is set up as an Asir-style `pnpm + turborepo + TypeScript` monor
 
 ## Structure
 
-- `apps/web`: example app
-- `packages/shared`: shared library package (`tsdown`)
+- `apps/web`: React integration playground
+- `packages/runtime`: framework-agnostic focus/runtime engine
+- `packages/dom`: DOM bridge and effects
+- `packages/react`: React adapter layer
+- `packages/vue`: Vue adapter placeholder (future milestone)
+- `packages/shared`: compatibility shell (legacy)
 
 ## Quick start
 

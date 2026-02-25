@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { welcome } from './index'
+import { createRuntime } from './index'
 
-describe('welcome', () => {
-  it('returns message with target', () => {
-    expect(welcome('web-app')).toBe('Hello from @spatial-navigation/shared -> web-app')
+describe('@spatial-navigation/shared', () => {
+  it('re-exports runtime compatibility API', () => {
+    const runtime = createRuntime()
+    expect(runtime.getState().activeScopeId).toBe('root')
   })
 })
