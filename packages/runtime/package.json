@@ -2,7 +2,9 @@
   "name": "@spatial-navigation/runtime",
   "type": "module",
   "version": "0.1.0",
-  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
