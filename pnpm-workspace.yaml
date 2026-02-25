@@ -1,0 +1,21 @@
+shellEmulator: true
+
+trustPolicy: no-downgrade
+
+packages:
+  - apps/*
+  - packages/*
+
+catalogs:
+  dev:
+    '@antfu/eslint-config': latest
+    eslint: ^9.39.0
+    lint-staged: latest
+    simple-git-hooks: latest
+    tsdown: latest
+    turbo: ^2.8.10
+    typescript: ^5.9.3
+    vitest: latest
+  frontend: {}
+  inlined: {}
+  prod: {}

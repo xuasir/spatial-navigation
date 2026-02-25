@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "skills": {
+    "asir": {
+      "source": "xuasir/skills",
+      "sourceType": "github",
+      "computedHash": "a996f1dd9e36f559bfce1660ea169ab25ca8326f37f336458ef65578d552307c"
+    },
+    "tsdown": {
+      "source": "xuasir/skills",
+      "sourceType": "github",
+      "computedHash": "7d3f56d4f571d9ad7f29a0ae478c389e4aa0eca6c12641188f683cbd13f6b09d"
+    },
+    "turborepo": {
+      "source": "xuasir/skills",
+      "sourceType": "github",
+      "computedHash": "9f3094ae5ee3ee64ecf4524fa114aa7a2430792b1dd83780be16e5dc3aea5d22"
+    }
+  }
+}

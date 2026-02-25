@@ -1,0 +1,30 @@
+{
+  "name": "spatial-navigation",
+  "private": true,
+  "packageManager": "pnpm@10.5.2",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "prepare": "npx simple-git-hooks"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "catalog:dev",
+    "eslint": "catalog:dev",
+    "lint-staged": "catalog:dev",
+    "simple-git-hooks": "catalog:dev",
+    "tsdown": "catalog:dev",
+    "turbo": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vitest": "catalog:dev"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm i --frozen-lockfile --ignore-scripts --offline && npx lint-staged"
+  },
+  "lint-staged": {
+    "{apps,packages}/**/*.{js,cjs,mjs,ts,tsx,cts,mts,json,jsonc}": "eslint --fix",
+    "{package.json,pnpm-workspace.yaml,turbo.json,tsconfig.base.json,eslint.config.mjs,vitest.config.ts}": "eslint --fix"
+  }
+}
