@@ -8,6 +8,7 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
+    "release:check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "prepare": "npx simple-git-hooks"
   },
   "devDependencies": {

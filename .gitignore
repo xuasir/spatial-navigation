@@ -140,3 +140,6 @@ vite.config.ts.timestamp-*
 
 # Turborepo
 .turbo
+
+# Release staging
+.release
